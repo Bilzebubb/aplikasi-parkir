@@ -1,0 +1,53 @@
+@extends('layouts.app')
+
+@section('title', 'Kelola Pengguna')
+
+@section('content')
+<div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Daftar Pengguna</h5>
+        <a href="{{ route('user.create') }}" class="btn btn-light btn-sm">Tambah Pengguna</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Lengkap</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($users as $index => $user)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $user->nama_lengkap }}</td>
+                        <td>{{ $user->username }}</td>
+                        <td><span class="badge bg-secondary text-uppercase">{{ $user->role }}</span></td>
+                        <td>
+                            @if ($user->status_aktif)
+                            <span class="badge bg-success">Aktif</span>
+                            @else
+                            <span class="badge bg-danger">No-Aktif</span>
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('user.edit', $user->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <form action="{{ route('user.destroy', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" {{ $user->id == Auth::id() ? 'disabled' : '' }}>Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection

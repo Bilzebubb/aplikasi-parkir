@@ -27,12 +27,25 @@
             <li class="nav-item">
                 <a href="{{ route('area.index') }}" class="nav-link">Data Area</a>
             </li>
+            <li class="nav-item">
+              <a href="{{ route('tarif.index') }}" class="nav-link">Data Tarif</a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ route('user.index') }}" class="nav-link">Data User</a>
+            </li>
+            @elseif (Auth::user()->role == 'petugas')
+            <li class="nav-item">
+              <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ route('transaksi.index') }}" class="nav-link">Kendaraan Masuk </a>
+            </li>
             @endif
               <li class="nav-item">
                 <span class="nav-link text-white">Halo, {{ Auth::user()->nama_lengkap }}</span>
               </li>
               <li class="nav-item">
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="btn btn-danger btn-sm mt-1">Logout</button>
                 </form>

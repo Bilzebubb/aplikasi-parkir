@@ -22,4 +22,12 @@ class Transaksi extends Model
     {
         return $this->belongsTo(Area::class);
     }
+    public function kendaraan()
+    {
+        return $this->belongsTo(Kendaraan::class);
+    }
+    public function tarif()
+    {
+        return $this->belongsTo(Tarif::class);
+    }
 }

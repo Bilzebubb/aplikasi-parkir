@@ -1,0 +1,48 @@
+@extends('layouts.app')
+
+@section('title', 'Kendaraan Parkir (Masuk)')
+
+@section('content')
+<div class="card shadow">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Daftar Kendaraan Parkir Saat Ini</h5>
+        <a href="{{ route('transaksi.create') }}" class="btn btn-light btn-sm">Catat Kendaraan Masuk</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>No</th>
+                        <th>Waktu Masuk</th>
+                        <th>Plat Nomor</th>
+                        <th>Jenis/Tarif</th>
+                        <th>Area Parkir</th>
+                        <th>Petugas</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($transaksi as $index => $trx)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ \Carbon\Carbon::parse($trx->waktu_masuk)->format('d-M-Y H:i') }}</td>
+                        <td class="fw-bold">{{ $trx->kendaraan->plat_nomor }}</td>
+                        <td class="text-capitalize">{{ $trx->tarif->jenis_kendaraan }} (Rp{{ number_format($trx->tarif->tarif_per_jam, 0, ',', '.') }}/jam)</td>
+                        <td>{{ $trx->area->nama_area }}</td>
+                        <td>{{ $trx->user->nama_lengkap }}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm">Proses Keluar</button>
+                        </td>
+                    </tr>  
+                    @empty
+                    <tr>
+                        <td colspan="7" class="text-center">Saat ini tidak ada kendaraan yang sedang parkir.</td>
+                    </tr>      
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection

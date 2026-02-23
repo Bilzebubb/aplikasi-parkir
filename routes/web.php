@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use \Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\TarifController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\TransaksiController;
+use App\Http\Middleware\CekRole;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -26,5 +30,13 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(['cekrole:admin'])->prefix('admin')->group(function () {
         Route::resource('area', AreaController::class);
+        Route::resource('tarif', TarifController::class);
+        Route::resource('user', UserController::class);
     });
+});
+
+Route::middleware(['cekrole:petugas'])->prefix('petugas')->group(function () {
+    Route::get('/transaksi' , [TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/masuk', [TransaksiController::class, 'create'])->name('transaksi.create');
+    Route::post('/transaksi/masuk', [TransaksiController::class, 'store'])->name('transaksi.store');
 });
