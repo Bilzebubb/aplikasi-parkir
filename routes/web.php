@@ -7,6 +7,7 @@ use App\Http\Controllers\AreaController;
 use App\Http\Controllers\TarifController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Middleware\CekRole;
 
 Route::get('/', function () {
@@ -42,4 +43,8 @@ Route::middleware(['cekrole:petugas'])->prefix('petugas')->group(function () {
 
     Route::post('/transaksi/{id}/keluar', [TransaksiController::class, 'keluar'])->name('transaksi.keluar');
     Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'struk'])->name('transaksi.struk');
+});
+
+Route::middleware(['cekrole:owner'])->prefix('owner')->group(function () {
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });

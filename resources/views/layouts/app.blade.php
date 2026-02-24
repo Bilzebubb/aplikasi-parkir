@@ -40,6 +40,13 @@
             <li class="nav-item">
               <a href="{{ route('transaksi.index') }}" class="nav-link">Kendaraan Masuk </a>
             </li>
+            @elseif (Auth::user()->role == 'owner')
+            <li class="nav-item">
+              <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ route('laporan.index') }}" class="nav-link">Rekap Laporan</a>
+            </li>
             @endif
               <li class="nav-item">
                 <span class="nav-link text-white">Halo, {{ Auth::user()->nama_lengkap }}</span>
