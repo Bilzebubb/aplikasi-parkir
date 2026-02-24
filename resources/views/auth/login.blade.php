@@ -10,7 +10,7 @@
                 <h4>Login Sistem Parkir</h4>
             </div>
             <div class="card-body">
-                <form action="{{ route('login.post') }}" method="POST">
+                <form action="{{ route('login.post') }}" method="POST" autocomplete="off">
                     @csrf <div class="mb-3">
                         <label for="username" class="form-label">Username</label>
                         <input type="text" name="username" id="username" class="form-control" required autofocus>

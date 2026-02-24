@@ -9,6 +9,7 @@ use App\Models\Transaksi;
 use App\Models\LogAktivitas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class TransaksiController extends Controller
 {
@@ -71,5 +72,50 @@ class TransaksiController extends Controller
         ]);
 
         return redirect()->route('transaksi.index')->with('success' , 'Kendaraan berhasil masuk!');
+    }
+    public function keluar(Request $request, $id)
+    {
+        $transaksi = Transaksi::findOrFail($id);
+
+        $waktu_keluar = now();
+
+        $waktu_masuk = \Carbon\Carbon::parse($transaksi->waktu_masuk);
+        $selisih_menit = $waktu_masuk->diffInMinutes($waktu_keluar);
+
+        $durasi_jam = ceil($selisih_menit / 60);
+
+        if ($durasi_jam < 1) {
+            $durasi_jam = 1;
+        }
+
+        $biaya_total = $durasi_jam * $transaksi->tarif->tarif_per_jam;
+
+        $transaksi->update([
+            'waktu_keluar' => $waktu_keluar,
+            'durasi_jam' => $durasi_jam,
+            'biaya_total' => $biaya_total,
+            'status' => 'keluar',
+        ]);
+
+        $transaksi->area->decrement('terisi');
+
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Memproses keluar plat: ' . $transaksi->kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
+
+        return redirect()->route('transaksi.struk', $transaksi->id)->with('success', 'Kendaraan berhasil keluar!');
+    }
+
+    public function struk($id)
+    {
+        $transaksi = Transaksi::with(['kendaraan', 'area', 'tarif', 'user'])->findOrFail($id);
+
+        if ($transaksi->status == 'masuk') {
+            return redirect()->route('transaksi.index')->withErrors(['error' => 'Kendaraan belum Keluar!']);
+        }
+
+        return view('petugas.transaksi.struk', compact('transaksi'));
     }
 }

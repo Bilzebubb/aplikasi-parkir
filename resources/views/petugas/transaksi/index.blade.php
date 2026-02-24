@@ -32,7 +32,10 @@
                         <td>{{ $trx->area->nama_area }}</td>
                         <td>{{ $trx->user->nama_lengkap }}</td>
                         <td>
-                            <button class="btn btn-danger btn-sm">Proses Keluar</button>
+                            <form action="{{ route('transaksi.keluar', $trx->id) }}" method="POST" onsubmit="return confirm('Proses kendaraan keluar untuk plat {{ $trx->kendaraan->plat_nomor }}?')">
+                                @csrf
+                                <button type="submit" class="btn btn-danger btn-sm">Proses Keluar</button>
+                            </form>
                         </td>
                     </tr>  
                     @empty

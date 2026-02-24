@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'nama_lengkap' => 'Admin',
+            'nama_lengkap' => 'Irsyad Maulana',
             'username' => 'admin',
             'password' => Hash::make('admin123'),
             'role' => 'admin',
@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'nama_lengkap' => 'Petugas',
+            'nama_lengkap' => 'Muhammad Agung',
             'username'=> 'petugas',
             'password' => Hash::make('petugas123'),
             'role' => 'petugas',
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'nama_lengkap' => 'Owner',
+            'nama_lengkap' => 'Febriel Mezia Dinaldi',
             'username' => 'owner',
             'password' => Hash::make('owner123'),
             'role' => 'owner',

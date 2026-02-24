@@ -39,4 +39,7 @@ Route::middleware(['cekrole:petugas'])->prefix('petugas')->group(function () {
     Route::get('/transaksi' , [TransaksiController::class, 'index'])->name('transaksi.index');
     Route::get('/transaksi/masuk', [TransaksiController::class, 'create'])->name('transaksi.create');
     Route::post('/transaksi/masuk', [TransaksiController::class, 'store'])->name('transaksi.store');
+
+    Route::post('/transaksi/{id}/keluar', [TransaksiController::class, 'keluar'])->name('transaksi.keluar');
+    Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'struk'])->name('transaksi.struk');
 });
