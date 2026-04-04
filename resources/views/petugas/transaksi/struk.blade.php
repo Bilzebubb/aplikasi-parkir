@@ -33,6 +33,8 @@
 
     <div class="border-bottom">
         <div class="d-flex"><span>Plat Nomor:</span> <span class="fw-bold">{{ $transaksi->kendaraan->plat_nomor }}</span></div>
+        <div class="d-flex"><span>Pemilik:</span> <span>{{ $transaksi->kendaraan->pemilik }}</span></div>
+        <div class="d-flex"><span>Warna:</span> <span>{{ $transaksi->kendaraan->warna }}</span></div>
         <div class="d-flex"><span>Jenis:</span> <span class="text-transform: capitalize;">{{ $transaksi->tarif->jenis_kendaraan }}</span></div>
         <div class="d-flex"><span>Area:</span> <span>{{ $transaksi->area->nama_area }}</span></div>
         <div class="d-flex"><span>Petugas:</span> <span>{{ $transaksi->user->nama_lengkap }}</span></div>

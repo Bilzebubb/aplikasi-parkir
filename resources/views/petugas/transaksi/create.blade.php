@@ -13,7 +13,18 @@
             
             <div class="mb-3">
                 <label class="form-label fw-bold">Plat Nomor Kendaraan</label>
-                <input type="text" class="form-control text-uppercase" name="plat_nomor" placeholder="Contoh: D 1234 ABC" required autofocus value="{{ old('plat_nomor') }}">
+                <input id="plat_nomor" type="text" class="form-control text-uppercase bg-light" name="plat_nomor" placeholder="Contoh: D 1234 ABC" required autofocus value="{{ old('plat_nomor') }}">
+                <small class="text-success fw-bold d-none" id="notif_pelanggan"><i class="fa-solid fa-check-circle"></i> Data Pelanggan Lama Ditemukan!</small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nama Pemilik</label>
+                <input id="pemilik" type="text" class="form-control bg-light" name="pemilik" placeholder="Nama pemilik/pengendara" required value="{{ old('pemilik') }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Warna Kendaraan</label>
+                <input id="warna" type="text" class="form-control bg-light" name="warna" placeholder="Contoh: Hitam, Merah, dsb." required value="{{ old('warna') }}">
             </div>
 
             <div class="mb-3">
@@ -51,4 +62,37 @@
         </form>
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputPlat = document.getElementById('plat_nomor');
+        const inputWarna = document.getElementById('warna');
+        const inputPemilik = document.getElementById('pemilik');
+        const notif = document.getElementById('notif_pelanggan');
+
+        inputPlat.addEventListener('blur', function() {
+            let plat = this.value.trim();
+
+            if (plat !== '') {
+                fetch(`{{ route('transaksi.cek') }}?plat_nomor=${encodeURIComponent(plat)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'ditemukan') {
+                            inputPemilik.value = data.pemilik;
+                            inputWarna.value = data.warna;
+
+                            notif.classList.remove('d-none');
+
+                            inputPemilik.style.border = '2px solid #28a745';
+                            inputWarna.style.border = '2px solid #28a745';
+                        } else {
+                            notif.classList.add('d-none');
+                            inputPemilik.style.border = '';
+                            inputWarna.style.border = '';
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            }
+        });
+    });
+</script>
 @endsection

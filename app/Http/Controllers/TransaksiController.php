@@ -29,29 +29,32 @@ class TransaksiController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'plat_nomor' => 'required|string|max:15|regex:/^[A-Z0-9 -]+$/i', // Memastikan format plat masuk akal
+            'plat_nomor' => 'required|string|max:15|regex:/^[A-Z0-9 -]+$/i', 
+            'warna' => 'required',
+            'pemilik' => 'required',
             'tarif_id' => 'required|exists:tarifs,id',
             'area_id' => 'required|exists:areas,id',
         ]);
 
+        $cekParkir = Transaksi::whereHas('kendaraan', function ($query) use ($request) {
+            $query->where('plat_nomor', strtoupper($request->plat_nomor));
+        })->where('status', 'masuk')->first();
+
+        if ($cekParkir) {
+            return back()->withErrors(['plat_nomor' => 'Gagal! Kendaraan dengan plat ' . strtoupper($request->plat_nomor) . ' saat ini MASIH BERADA di dalam area parkir.'])->withInput();
+        }
+
         $area = Area::findOrFail($request->area_id);
         if ($area->terisi >= $area->kapasitas) {
             return back()->withErrors(['area_id' => 'Gagal! Area parkir ' . $area->nama_area . ' sudah penuh.'])->withInput();
         }
 
-        $kendaraan = Kendaraan::firstOrCreate(
+        $kendaraan = Kendaraan::updateOrCreate(
             ['plat_nomor' => strtoupper($request->plat_nomor)],
-            ['warna' => null, 'pemilik' => null]
-        );
-
-        $area = Area::findOrFail($request->area_id);
-        if ($area->terisi >= $area->kapasitas) {
-            return back()->withErrors(['area_id' => 'Gagal! Area parkir ' . $area->nama_area . ' sudah penuh.'])->withInput();
-        }
-
-        $kendaraan = Kendaraan::firstOrCreate(
-            ['plat_nomor' => strtoupper($request->plat_nomor)],
-            ['warna' => null, 'pemilik' => null]
+            [
+                'warna' => $request->warna,
+                'pemilik' => $request->pemilik
+                ]
         );
 
         $transaksi = Transaksi::create([
@@ -117,5 +120,19 @@ class TransaksiController extends Controller
         }
 
         return view('petugas.transaksi.struk', compact('transaksi'));
+    }
+    public function cekKendaraan(Request $request)
+    {
+        $kendaraan = Kendaraan::where('plat_nomor', strtoupper($request->plat_nomor))->first();
+
+        if ($kendaraan) {
+            return response()->json([
+                'status' => 'ditemukan',
+                'warna' => $kendaraan->warna,
+                'pemilik' => $kendaraan->pemilik
+            ]);
+        }
+
+        return response()->json(['status' => 'kosong']);
     }
 }

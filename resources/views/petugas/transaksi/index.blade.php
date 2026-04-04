@@ -16,6 +16,8 @@
                         <th>No</th>
                         <th>Waktu Masuk</th>
                         <th>Plat Nomor</th>
+                        <th>Pemilik</th>
+                        <th>Warna</th>
                         <th>Jenis/Tarif</th>
                         <th>Area Parkir</th>
                         <th>Petugas</th>
@@ -28,6 +30,8 @@
                         <td>{{ $index + 1 }}</td>
                         <td>{{ \Carbon\Carbon::parse($trx->waktu_masuk)->format('d-M-Y H:i') }}</td>
                         <td class="fw-bold">{{ $trx->kendaraan->plat_nomor }}</td>
+                        <td>{{ $trx->kendaraan->pemilik }}</td>
+                        <td>{{ $trx->kendaraan->warna }}</td>
                         <td class="text-capitalize">{{ $trx->tarif->jenis_kendaraan }} (Rp{{ number_format($trx->tarif->tarif_per_jam, 0, ',', '.') }}/jam)</td>
                         <td>{{ $trx->area->nama_area }}</td>
                         <td>{{ $trx->user->nama_lengkap }}</td>
