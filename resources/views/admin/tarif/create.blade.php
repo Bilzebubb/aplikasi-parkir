@@ -3,8 +3,8 @@
 @section('title', 'Tanbah Tarif Parkir')
 
 @section('content')
-<div class="card shadow">
-    <div class="card-header bg-primary text-white">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white border-0 p-3" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Tambah Tarif Baru</h5>
     </div>
     <div class="card-body">
@@ -26,8 +26,8 @@
                 <input type="number" name="tarif_per_jam" id="tarif_per_jam" class="form-control" required min="0" value="{{ old('tarif_per_jam') }}">
             </div>
 
-            <a href="{{ route('tarif.index') }}" class="btn btn-secondary">Kembali</a>
-            <button type="submit" class="btn btn-success">Simpan Data</button>
+            <a href="{{ route('tarif.index') }}" class="btn btn-secondary btn-sm shadow-sm">Kembali</a>
+            <button type="submit" class="btn btn-parkir-action btn-sm shadow-sm">Simpan Data</button>
         </form>
     </div>
 </div>

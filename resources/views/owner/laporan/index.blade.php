@@ -20,7 +20,7 @@
                         <input type="date" name="tgl_akhir" id="tgl_akhir" class="form-control" value="{{ $tgl_akhir }}" required>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <button type="submit" class="btn btn-primary w-100">Tampilkan Laporan</button>
+                        <button type="submit" class="btn text-white w-100" style="background-color: var(--parkir-orange)">Tampilkan Laporan</button>
                     </div>
                 </form>
             </div>
@@ -28,8 +28,8 @@
     </div>
 </div>
 
-<div class="card shadow">
-    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white d-flex p-3 justify-content-between align-items-center" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Rekap Pendapatan: {{ \Carbon\Carbon::parse($tgl_awal)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($tgl_akhir)->format('d/m/Y') }}</h5>
         <h4 class="mb-0 fw-bold">Total: Rp{{ number_format($total_pendapatan, 0, ',', '.') }}</h4>
     </div>

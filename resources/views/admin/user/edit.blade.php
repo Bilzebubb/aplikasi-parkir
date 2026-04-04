@@ -3,8 +3,8 @@
 @section('title', 'Edit Pengguna')
 
 @section('content')
-<div class="card shadow">
-    <div class="card-header bg-warning">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white border-0 p-3" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Edit Pengguna: {{ $user->nama_lengkap }}</h5>
     </div>
     <div class="card-body">
@@ -38,8 +38,8 @@
                     <option value="0" {{ $user->status_aktif == 0 ? 'selected' : '' }}>Non-Aktif</option>
                 </select>
             </div>
-            <a href="{{ route('user.index') }}" class="btn btn-secondary">Kembali</a>
-            <button type="submit" class="btn btn-primary">Update Data</button>
+            <a href="{{ route('user.index') }}" class="btn btn-secondary btn-sm shadow-sm">Kembali</a>
+            <button type="submit" class="btn btn-parkir-action btn-sm shadow-sm">Update Data</button>
         </form>
     </div>
 </div>

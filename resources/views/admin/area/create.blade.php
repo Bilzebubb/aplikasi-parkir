@@ -3,8 +3,8 @@
 @section('title', 'Tambah Area Parkir')
 
 @section('content')
-<div class="card shadow">
-    <div class="card-header bg-primary text-white">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white border-0 p-3" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Tambah Area Parkir Baru</h5>
     </div>
     <div class="card-body">
@@ -21,8 +21,8 @@
                 <input type="number" name="kapasitas" id="kapasitas" class="form-control" required min="1" value="{{ old('kapasitas') }}">
             </div>
 
-            <a href="{{ route('area.index') }}" class="btn btn-secondary">Kembali</a>
-            <button type="submit" class="btn btn-success">Simpan Data</button>
+            <a href="{{ route('area.index') }}" class="btn btn-secondary btn-sm shadow-sm">Kembali</a>
+            <button type="submit" class="btn btn-parkir-action btn-sm shadow-sm">Simpan Data</button>
         </form>
     </div>
 </div>

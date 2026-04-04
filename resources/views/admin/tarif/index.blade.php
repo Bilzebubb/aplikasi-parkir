@@ -3,10 +3,10 @@
 @section('title', 'Kelola Tarif Parkir')
 
 @section('content')
-<div class="card shadow">
-    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white border-0 p-3  d-flex justify-content-between align-items-center" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Daftar Tarif Parkir</h5>
-        <a href="{{ route('tarif.create') }}" class="btn btn-light btn-sm">Tambah Tarif</a>
+        <a href="{{ route('tarif.create') }}" class="btn btn-parkir-action btn-sm shadow-sm">Tambah Tarif</a>
     </div>
     <div class="card-body">
         <div class="table-responsive">

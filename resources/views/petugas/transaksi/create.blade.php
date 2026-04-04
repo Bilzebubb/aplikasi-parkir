@@ -3,8 +3,8 @@
 @section('title', 'Catat Kendaraan Masuk')
 
 @section('content')
-<div class="card shadow">
-    <div class="card-header bg-success text-white">
+<div class="card shadow border-0 mb-4">
+    <div class="card-header text-white border-0 p-3" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Form Kendaraan Masuk</h5>
     </div>
     <div class="card-body">
@@ -46,8 +46,8 @@
                 </select>
             </div>
 
-            <a href="{{ route('transaksi.index') }}" class="btn btn-secondary">Batal</a>
-            <button type="submit" class="btn btn-success px-4">Simpan & Masuk</button>
+            <a href="{{ route('transaksi.index') }}" class="btn btn-secondary btn-sm shadow-sm">Batal</a>
+            <button type="submit" class="btn btn-parkir-action btn-sm shadow-sm">Simpan & Masuk</button>
         </form>
     </div>
 </div>
