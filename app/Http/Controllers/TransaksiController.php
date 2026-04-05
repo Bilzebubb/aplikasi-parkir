@@ -13,9 +13,19 @@ use Carbon\Carbon;
 
 class TransaksiController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $transaksi = Transaksi::with(['kendaraan', 'area', 'tarif', 'user'])->where('status', 'masuk')->orderBy('waktu_masuk', 'desc')->get();
+        $query = Transaksi::with(['kendaraan', 'area', 'user', 'tarif'])->where('status', 'masuk')->orderBy('waktu_masuk', 'desc');
+
+        if ($request->has('cari') && $request->cari != '') {
+            $kataKunci = $request->cari;
+            
+            $query->whereHas('kendaraan', function ($q) use ($kataKunci) {
+                $q->where('plat_nomor', 'LIKE', '%' . $kataKunci . '%');
+            });
+        }
+
+        $transaksi = $query->paginate(10)->withQueryString();
 
         return view('petugas.transaksi.index', compact('transaksi'));
     }
@@ -82,7 +92,7 @@ class TransaksiController extends Controller
 
         $waktu_keluar = now();
 
-        $waktu_masuk = \Carbon\Carbon::parse($transaksi->waktu_masuk);
+        $waktu_masuk = Carbon::parse($transaksi->waktu_masuk);
         $selisih_menit = $waktu_masuk->diffInMinutes($waktu_keluar);
 
         $durasi_jam = ceil($selisih_menit / 60);
