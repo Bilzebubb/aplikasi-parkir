@@ -94,20 +94,26 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
             @auth
             @if (Auth::user()->role == 'admin')
             <li class="nav-item">
                 <a href="{{ route('dashboard') }}" class="nav-link"><i class="fa-solid fa-chart-pie me-1"></i> Dashboard</a>
             </li>
-            <li class="nav-item">
-                <a href="{{ route('area.index') }}" class="nav-link"><i class="fa-solid fa-map-location-dot me-1"></i>  Data Area</a>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-database me-1"></i> Data Master
+                </a>
+                <ul class="dropdown-menu border-0 shadow-sm mt-2" style="border-radius: 10px;">
+                    <li><a class="dropdown-item py-2" href="{{ route('area.index') }}"><i class="fa-solid fa-map-location-dot text-secondary me-2"></i> Data Area</a></li>
+                    <li><a class="dropdown-item py-2" href="{{ route('tarif.index') }}"><i class="fa-solid fa-tag text-secondary me-2"></i> Data Tarif</a></li>
+                    <li><a class="dropdown-item py-2" href="{{ route('user.index') }}"><i class="fa-solid fa-users text-secondary me-2"></i> Data User</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item py-2" href="{{ route('admin.kendaraan.index') }}"><i class="fa-solid fa-car text-secondary me-2"></i> Data Kendaraan</a></li>
+                </ul>
             </li>
             <li class="nav-item">
-              <a href="{{ route('tarif.index') }}" class="nav-link"><i class="fa-solid fa-tag me-1"></i>  Data Tarif</a>
-            </li>
-            <li class="nav-item">
-              <a href="{{ route('user.index') }}" class="nav-link"><i class="fa-solid fa-users me-1"></i>  Data User</a>
+              <a href="{{ route('admin.log.index') }}" class="nav-link"><i class="fa-solid fa-list-check me-1"></i>  Log Aktivitas</a>
             </li>
             @elseif (Auth::user()->role == 'petugas')
             <li class="nav-item">

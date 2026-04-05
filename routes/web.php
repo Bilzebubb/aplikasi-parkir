@@ -8,6 +8,7 @@ use App\Http\Controllers\TarifController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AdminController;
 use App\Http\Middleware\CekRole;
 
 Route::get('/', function () {
@@ -33,6 +34,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('area', AreaController::class);
         Route::resource('tarif', TarifController::class);
         Route::resource('user', UserController::class);
+        Route::get('/admin/kendaraan', [AdminController::class, 'dataKendaraan'])->name('admin.kendaraan.index');
+        Route::get('/admin/log-aktivitas', [AdminController::class, 'logAktivitas'])->name('admin.log.index');
     });
 });
 

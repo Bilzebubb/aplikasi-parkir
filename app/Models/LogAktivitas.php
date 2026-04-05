@@ -16,4 +16,8 @@ class LogAktivitas extends Model
         'aktivitas',
         'waktu_aktivitas'
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
