@@ -29,7 +29,7 @@
 
             <div class="mb-3">
                 <label class="form-label fw-bold">Jenis Kendaraan (Tarif)</label>
-                <select class="form-select text-capitalize" name="tarif_id" required>
+                <select id="tarif_id" class="form-select text-capitalize" name="tarif_id" required>
                     <option value="">-- Pilih Jenis Kendaraan --</option>
                     @foreach($tarifs as $tarif)
                         <option value="{{ $tarif->id }}" {{ old('tarif_id') == $tarif->id ? 'selected' : '' }}>
@@ -67,6 +67,7 @@
         const inputPlat = document.getElementById('plat_nomor');
         const inputWarna = document.getElementById('warna');
         const inputPemilik = document.getElementById('pemilik');
+        const selectTarif = document.getElementById('tarif_id');
         const notif = document.getElementById('notif_pelanggan');
 
         inputPlat.addEventListener('blur', function() {
@@ -80,14 +81,21 @@
                             inputPemilik.value = data.pemilik;
                             inputWarna.value = data.warna;
 
+                            if (data.tarif_id) {
+                                selectTarif.value = data.tarif_id;
+                            }
+
                             notif.classList.remove('d-none');
 
                             inputPemilik.style.border = '2px solid #28a745';
                             inputWarna.style.border = '2px solid #28a745';
+                            selectTarif.style.border = '2px solid #28a745';
                         } else {
                             notif.classList.add('d-none');
                             inputPemilik.style.border = '';
                             inputWarna.style.border = '';
+                            selectTarif.style.border = '';
+                            selectTarif.value = '';
                         }
                     })
                     .catch(error => console.error('Error:', error));

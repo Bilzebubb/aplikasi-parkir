@@ -126,10 +126,13 @@ class TransaksiController extends Controller
         $kendaraan = Kendaraan::where('plat_nomor', strtoupper($request->plat_nomor))->first();
 
         if ($kendaraan) {
+            $transaksiTerakhir = Transaksi::where('kendaraan_id', $kendaraan->id)->orderBy('id', 'desc')->first();
+
             return response()->json([
                 'status' => 'ditemukan',
+                'pemilik' => $kendaraan->pemilik,
                 'warna' => $kendaraan->warna,
-                'pemilik' => $kendaraan->pemilik
+                'tarif_id' => $transaksiTerakhir ? $transaksiTerakhir->tarif_id : null
             ]);
         }
 
