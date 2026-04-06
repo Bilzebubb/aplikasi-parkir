@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Struk Parkir - {{ $transaksi->kendaraan->plat_nomor }}</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box;}
         body{
@@ -73,7 +76,7 @@
         </div>
 
         <div class="text-center border-bottom">
-            <p style="font-size: 12px; margin-bottom: 5px;;">TOTAL BAYAR</p>
+            <p style="font-size: 12px; margin-bottom: 5px;">TOTAL BAYAR</p>
             <h2 style="font-size: 20px;">Rp{{ number_format($transaksi->biaya_total, 0, ',', '.') }}</h2>
         </div>
 
