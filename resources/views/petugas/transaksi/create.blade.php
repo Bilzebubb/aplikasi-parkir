@@ -8,7 +8,7 @@
         <h5 class="mb-0">Form Kendaraan Masuk</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('transaksi.store') }}" method="POST">
+        <form action="{{ route('transaksi.store') }}" method="POST" autocomplete="off">
             @csrf
             
             <div class="mb-3">

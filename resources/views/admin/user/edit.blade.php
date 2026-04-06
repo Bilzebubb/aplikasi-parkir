@@ -8,7 +8,7 @@
         <h5 class="mb-0">Edit Pengguna: {{ $user->nama_lengkap }}</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('user.update', $user->id) }}" method="POST">
+        <form action="{{ route('user.update', $user->id) }}" method="POST" autocomplete="off">
             @csrf
             @method('PUT')
             <div class="mb-3">

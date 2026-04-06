@@ -8,7 +8,7 @@
         <h5 class="mb-0">Tambah Tarif Baru</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('tarif.store') }}" method="POST">
+        <form action="{{ route('tarif.store') }}" method="POST" autocomplete="off">
             @csrf
 
             <div class="mb-3">

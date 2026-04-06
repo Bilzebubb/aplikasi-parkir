@@ -8,7 +8,7 @@
         <h5 class="mb-0">Edit Tarif Parkir</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('tarif.update', $tarif->id) }}" method="POST">
+        <form action="{{ route('tarif.update', $tarif->id) }}" method="POST" autocomplete="off">
             @csrf
             @method('PUT')
             <div class="mb-3">

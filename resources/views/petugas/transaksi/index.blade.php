@@ -6,7 +6,7 @@
 <div class="card shadow border-0 mb-4">
     <div class="card-header text-white border-0 p-3 d-flex justify-content-between align-items-center" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0">Daftar Kendaraan Parkir Saat Ini</h5>
-        <form action="{{ route('transaksi.index') }}" method="GET">
+        <form action="{{ route('transaksi.index') }}" method="GET" autocomplete="off">
             <div class="input-group shadow-sm">
                 <span class="input-group-text bg-white text-secondary border-end-0">
                     <i class="fa-solid fa-search"></i>

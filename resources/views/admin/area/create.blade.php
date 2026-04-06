@@ -8,7 +8,7 @@
         <h5 class="mb-0">Tambah Area Parkir Baru</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('area.store') }}" method="POST">
+        <form action="{{ route('area.store') }}" method="POST" autocomplete="off">
             @csrf
 
             <div class="mb-3">

@@ -8,7 +8,7 @@
         <h5 class="mb-0">Tambah Pengguna Baru</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('user.store') }}" method="POST">
+        <form action="{{ route('user.store') }}" method="POST" autocomplete="off">
             @csrf
             <div class="mb-3">
                 <label class="form-label">Nama Lengkap</label>

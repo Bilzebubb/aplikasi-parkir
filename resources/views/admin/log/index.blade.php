@@ -3,15 +3,15 @@
 
 @section('content')
 <div class="card shadow border-0 mb-4">
-    <div class="card-header text-white border-0 p-3" style="background-color: #343a40; border-radius: 15px 15px 0 0;">
+    <div class="card-header text-white border-0 p-3" style="background-color: var(--parkir-navy); border-radius: 15px 15px 0 0;">
         <h5 class="mb-0"><i class="fa-solid fa-list-check me-2"></i>Log Aktivitas Pengguna</h5>
     </div>
     
     <div class="card-body">
         <form action="{{ route('admin.log.index') }}" method="GET" class="mb-3" style="max-width: 400px;">
             <div class="input-group shadow-sm">
-                <input type="text" name="cari" class="form-control" placeholder="Cari aktivitas atau nama..." value="{{ request('cari') }}">
-                <button type="submit" class="btn btn-secondary px-3">Cari</button>
+                <input type="text" name="cari" class="form-control" placeholder="Cari aktivitas atau nama..." value="{{ request('cari') }}" autocomplete="off">
+                <button type="submit" class="btn btn-parkir-action px-3">Cari</button>
                 @if (request('cari'))
                     <a href="{{ route('admin.log.index') }}" class="btn btn-danger px-3"><i class="fa-solid fa-times"></i></a>
                 @endif

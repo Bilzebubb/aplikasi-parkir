@@ -10,45 +10,52 @@ use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AdminController;
 use App\Http\Middleware\CekRole;
+use App\Http\Middleware\PreventBackHistory;
 
-Route::get('/', function () {
-    return redirect()->route('login');
-});
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-});
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-    Route::get('/dashboard', function () {
-        $user = Auth::user();
-        if ($user->role == 'admin') return view('admin.dashboard');
-        elseif ($user->role == 'petugas') return view('petugas.dashboard');
-        else return view('owner.dashboard');
-    })->name('dashboard');
-
-    Route::middleware(['cekrole:admin'])->prefix('admin')->group(function () {
-        Route::resource('area', AreaController::class);
-        Route::resource('tarif', TarifController::class);
-        Route::resource('user', UserController::class);
-        Route::get('/admin/kendaraan', [AdminController::class, 'dataKendaraan'])->name('admin.kendaraan.index');
-        Route::get('/admin/log-aktivitas', [AdminController::class, 'logAktivitas'])->name('admin.log.index');
+Route::middleware([PreventBackHistory::class])->group(function () {
+    
+    Route::get('/', function () {
+        return redirect()->route('login');
     });
-});
 
-Route::middleware(['cekrole:petugas'])->prefix('petugas')->group(function () {
-    Route::get('/transaksi' , [TransaksiController::class, 'index'])->name('transaksi.index');
-    Route::get('/transaksi/masuk', [TransaksiController::class, 'create'])->name('transaksi.create');
-    Route::get('/transaksi/cek-kendaraan', [TransaksiController::class, 'cekKendaraan'])->name('transaksi.cek');
-    Route::post('/transaksi/masuk', [TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+        Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    });
 
-    Route::post('/transaksi/{id}/keluar', [TransaksiController::class, 'keluar'])->name('transaksi.keluar');
-    Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'struk'])->name('transaksi.struk');
-});
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware(['cekrole:owner'])->prefix('owner')->group(function () {
-    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/dashboard', function () {
+            $user = Auth::user();
+            if ($user->role == 'admin') return view('admin.dashboard');
+            elseif ($user->role == 'petugas') return view('petugas.dashboard');
+            else return view('owner.dashboard');
+        })->name('dashboard');
+
+        Route::middleware(['cekrole:admin'])->prefix('admin')->group(function () {
+            Route::resource('area', AreaController::class);
+            Route::resource('tarif', TarifController::class);
+            Route::resource('user', UserController::class);
+            Route::get('/admin/kendaraan', [AdminController::class, 'dataKendaraan'])->name('admin.kendaraan.index');
+            Route::get('/admin/log-aktivitas', [AdminController::class, 'logAktivitas'])->name('admin.log.index');
+        });
+    });
+
+    Route::middleware(['cekrole:petugas'])->prefix('petugas')->group(function () {
+        Route::get('/transaksi' , [TransaksiController::class, 'index'])->name('transaksi.index');
+        Route::get('/transaksi/masuk', [TransaksiController::class, 'create'])->name('transaksi.create');
+        Route::get('/transaksi/cek-kendaraan', [TransaksiController::class, 'cekKendaraan'])->name('transaksi.cek');
+        Route::post('/transaksi/masuk', [TransaksiController::class, 'store'])->name('transaksi.store');
+
+        Route::post('/transaksi/{id}/keluar', [TransaksiController::class, 'keluar'])->name('transaksi.keluar');
+        Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'struk'])->name('transaksi.struk');
+    });
+
+    Route::middleware(['cekrole:owner'])->prefix('owner')->group(function () {
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    });
+
 });
