@@ -8,7 +8,7 @@
         <h5 class="mb-0">Edit Area Parkir: {{ $area->nama_area }}</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('area.update', $area->id) }}" method="POST">
+        <form action="{{ route('area.update', $area->id) }}" method="POST" autocomplete="off">
             @csrf
             @method('PUT') <div class="mb-3">
                 <label for="nama_area" class="form-label">Nama Area</label>

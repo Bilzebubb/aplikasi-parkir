@@ -59,11 +59,15 @@ class TransaksiController extends Controller
             return back()->withErrors(['area_id' => 'Gagal! Area parkir ' . $area->nama_area . ' sudah penuh.'])->withInput();
         }
 
+        $tarif = Tarif::findOrFail($request->tarif_id);
+
         $kendaraan = Kendaraan::updateOrCreate(
             ['plat_nomor' => strtoupper($request->plat_nomor)],
             [
                 'warna' => $request->warna,
-                'pemilik' => $request->pemilik
+                'pemilik' => $request->pemilik,
+                'jenis_kendaraan' => $tarif->jenis_kendaraan,
+                'user_id' => Auth::id(),
                 ]
         );
 

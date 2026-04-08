@@ -40,6 +40,11 @@ Route::middleware([PreventBackHistory::class])->group(function () {
             Route::resource('tarif', TarifController::class);
             Route::resource('user', UserController::class);
             Route::get('/admin/kendaraan', [AdminController::class, 'dataKendaraan'])->name('admin.kendaraan.index');
+            Route::get('/admin/kendaraan/create', [AdminController::class, 'createKendaraan'])->name('admin.kendaraan.create');
+            Route::post('/admin/kendaraan', [AdminController::class, 'storeKendaraan'])->name('admin.kendaraan.store');
+            Route::get('/admin/kendaraan/{id}/edit', [AdminController::class, 'editKendaraan'])->name('admin.kendaraan.edit');
+            Route::put('/admin/kendaraan/{id}', [AdminController::class, 'updateKendaraan'])->name('admin.kendaraan.update');
+            Route::delete('/admin/kendaraan/{id}', [AdminController::class, 'destroyKendaraan'])->name('admin.kendaraan.destroy');
             Route::get('/admin/log-aktivitas', [AdminController::class, 'logAktivitas'])->name('admin.log.index');
         });
     });

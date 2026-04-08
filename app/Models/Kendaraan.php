@@ -12,6 +12,12 @@ class Kendaraan extends Model
     protected $fillable = [
         'plat_nomor',
         'warna',
-        'pemilik'
+        'pemilik',
+        'jenis_kendaraan',
+        'user_id',
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

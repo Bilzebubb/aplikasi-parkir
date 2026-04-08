@@ -14,8 +14,11 @@ return new class extends Migration
         Schema::create('kendaraans', function (Blueprint $table) {
             $table->id();
             $table->string('plat_nomor', 15);
+            $table->string('jenis_kendaraan', 20)->nullable();
             $table->string('warna', 20)->nullable();
             $table->string('pemilik', 100)->nullable();
+
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
