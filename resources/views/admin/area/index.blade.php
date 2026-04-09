@@ -10,7 +10,7 @@
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover mb-0 text-center align-middle">
                 <thead class="table-light">
                     <tr>
                         <th>No</th>
