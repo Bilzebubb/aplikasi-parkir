@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Transaksi;
+use App\Models\LogAktivitas;
 use App\Models\Tarif;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class TarifController extends Controller
@@ -28,6 +31,12 @@ class TarifController extends Controller
             'tarif_per_jam' => $request->tarif_per_jam,
         ]);
 
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin menambahkan tarif baru untuk: ' . $request->jenis_kendaraan,
+            'waktu_aktivitas' => now(),
+        ]);
+
         return redirect()->route('tarif.index')->with('success', 'Tarif berhasil ditambahkan!');
     }
     public function edit(string $id)
@@ -48,11 +57,30 @@ class TarifController extends Controller
             'tarif_per_jam' => $request->tarif_per_jam,
         ]);
 
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin mengubah Harga tarif untuk: ' . $request->jenis_kendaraan,
+            'waktu_aktivitas' => now(),
+        ]);
+
         return redirect()->route('tarif.index')->with('success', 'Tarif berhasil diperbarui!');
     }
     public function destroy(string $id)
     {
         $tarif = Tarif::findOrFail($id);
+
+        $adaTransaksi = Transaksi::where('tarif_id', $id)->exists();
+
+        if ($adaTransaksi) {
+            return redirect()->route('tarif.index')->with('error', 'Tarif tidak bisa dihapus karena memiliki riwayat transaksi!');
+        }
+
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin menghapus tarif: ' . $tarif->jenis_kendaraan,
+            'waktu_aktivitas' => now(),
+        ]);
+
         $tarif->delete();
 
         return redirect()->route('tarif.index')->with('success', 'Tarif berhasil dihapus!');

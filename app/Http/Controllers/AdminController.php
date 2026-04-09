@@ -37,12 +37,18 @@ class AdminController extends Controller
 
         ]);
 
-        Kendaraan::create([
+        $kendaraan = Kendaraan::create([
             'plat_nomor' => strtoupper($request->plat_nomor),
             'pemilik' => $request->pemilik,
             'warna' => $request->warna,
             'jenis_kendaraan' => $request->jenis_kendaraan,
             'user_id' => Auth::id(),
+        ]);
+
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin menambahkan kendaraan baru: ' . $kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
         ]);
 
         return redirect()->route('admin.kendaraan.index')->with('success', 'Data Kendaraan berhasil ditambahkan!');
@@ -71,6 +77,12 @@ class AdminController extends Controller
             'jenis_kendaraan' => $request->jenis_kendaraan,
         ]);
 
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin mengubah data kendaraan: ' . $kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
+
         return redirect()->route('admin.kendaraan.index')->with('success', 'Data Kendaraan berhasil diperbarui!');
     }
     public function destroyKendaraan($id)
@@ -81,6 +93,13 @@ class AdminController extends Controller
             return redirect()->route('admin.kendaraan.index')->with('error', 'Data tidak bisa dihapus karena kendaraan ini memiliki riwayat transaksi parkir!');
         }
         $kendaraan = Kendaraan::findOrFail($id);
+
+        LogAktivitas::create([
+            'user_id' => Auth::id(),
+            'aktivitas' => 'Admin menghapus data kendaraan: ' . $kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
+
         $kendaraan->delete();
 
         return redirect()->route('admin.kendaraan.index')->with('success', 'Data Kendaraan berhasil dihapus!');

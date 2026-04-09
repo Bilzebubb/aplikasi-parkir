@@ -110,7 +110,6 @@
                     <li><a class="dropdown-item py-2" href="{{ route('area.index') }}"><i class="fa-solid fa-map-location-dot text-secondary me-2"></i> Data Area</a></li>
                     <li><a class="dropdown-item py-2" href="{{ route('tarif.index') }}"><i class="fa-solid fa-tag text-secondary me-2"></i> Data Tarif</a></li>
                     <li><a class="dropdown-item py-2" href="{{ route('user.index') }}"><i class="fa-solid fa-users text-secondary me-2"></i> Data User</a></li>
-                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item py-2" href="{{ route('admin.kendaraan.index') }}"><i class="fa-solid fa-car text-secondary me-2"></i> Data Kendaraan</a></li>
                 </ul>
             </li>
