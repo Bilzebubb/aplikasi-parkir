@@ -28,13 +28,6 @@ Route::middleware([PreventBackHistory::class])->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-        Route::get('/dashboard', function () {
-            $user = Auth::user();
-            if ($user->role == 'admin') return view('admin.dashboard');
-            elseif ($user->role == 'petugas') return view('petugas.dashboard');
-            else return view('owner.dashboard');
-        })->name('dashboard');
-
         Route::middleware(['cekrole:admin'])->prefix('admin')->group(function () {
             Route::resource('area', AreaController::class);
             Route::resource('tarif', TarifController::class);

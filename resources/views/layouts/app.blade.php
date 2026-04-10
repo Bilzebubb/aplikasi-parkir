@@ -100,33 +100,34 @@
             @auth
             @if (Auth::user()->role == 'admin')
             <li class="nav-item">
-                <a href="{{ route('dashboard') }}" class="nav-link"><i class="fa-solid fa-chart-pie me-1"></i> Dashboard</a>
-            </li>
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fa-solid fa-database me-1"></i> Data Master
+                <a href="{{ route('area.index') }}" class="nav-link {{ request()->routeIs('area.*') ? 'text-warning fw-bold' : '' }}">
+                    <i class="fa-solid fa-map-location-dot me-1"></i> Area
                 </a>
-                <ul class="dropdown-menu border-0 shadow-sm mt-2" style="border-radius: 10px;">
-                    <li><a class="dropdown-item py-2" href="{{ route('area.index') }}"><i class="fa-solid fa-map-location-dot text-secondary me-2"></i> Data Area</a></li>
-                    <li><a class="dropdown-item py-2" href="{{ route('tarif.index') }}"><i class="fa-solid fa-tag text-secondary me-2"></i> Data Tarif</a></li>
-                    <li><a class="dropdown-item py-2" href="{{ route('user.index') }}"><i class="fa-solid fa-users text-secondary me-2"></i> Data User</a></li>
-                    <li><a class="dropdown-item py-2" href="{{ route('admin.kendaraan.index') }}"><i class="fa-solid fa-car text-secondary me-2"></i> Data Kendaraan</a></li>
-                </ul>
             </li>
             <li class="nav-item">
-              <a href="{{ route('admin.log.index') }}" class="nav-link"><i class="fa-solid fa-list-check me-1"></i>  Log Aktivitas</a>
+                <a href="{{ route('tarif.index') }}" class="nav-link {{ request()->routeIs('tarif.*') ? 'text-warning fw-bold' : '' }}">
+                    <i class="fa-solid fa-tag me-1"></i> Tarif
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('user.index') }}" class="nav-link {{ request()->routeIs('user.*') ? 'text-warning fw-bold' : '' }}">
+                    <i class="fa-solid fa-users me-1"></i> User
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('admin.kendaraan.index') }}" class="nav-link {{ request()->routeIs('admin.kendaraan.*') ? 'text-warning fw-bold' : '' }}">
+                    <i class="fa-solid fa-car me-1"></i> Kendaraan
+                </a>
+            </li>
+            <li class="nav-item ms-lg-3"> <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'text-warning fw-bold' : '' }}">
+                    <i class="fa-solid fa-list-check me-1"></i> Log Aktivitas
+                </a>
             </li>
             @elseif (Auth::user()->role == 'petugas')
-            <li class="nav-item">
-              <a href="{{ route('dashboard') }}" class="nav-link"><i class="fa-solid fa-house me-1"></i>  Dashboard</a>
-            </li>
             <li class="nav-item">
               <a href="{{ route('transaksi.index') }}" class="nav-link"><i class="fa-solid fa-car-side me-1"></i>  Kendaraan Masuk </a>
             </li>
             @elseif (Auth::user()->role == 'owner')
-            <li class="nav-item">
-              <a href="{{ route('dashboard') }}" class="nav-link"><i class="fa-solid fa-chart-line me-1"></i>  Dashboard</a>
-            </li>
             <li class="nav-item">
               <a href="{{ route('laporan.index') }}" class="nav-link"><i class="fa-solid fa-file-invoice-dollar me-1"></i>  Rekap Laporan</a>
             </li>
@@ -134,22 +135,25 @@
             @endauth
           </ul>
 
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto align-items-center">
             @auth
-              <li class="nav-item dropdown">
-                <a href="#" class="nav-link dropdown-toggle text-white fw-bold" data-bs-toggle="dropdown">
-                  <i class="fa-solid fa-circle-user text-warning me-1"></i> {{ Auth::user()->nama_lengkap }} ({{ ucfirst((Auth::user()->role)) }})
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg" style="border-radius: 10px">
-                  <li>
-                    <form action="{{ route('logout') }}" method="POST">
-                      @csrf
-                      <button type="submit" class="dropdown-item text-danger rounded-3"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</button>
-                    </form>
-                  </li>
-                </ul>
+              <li class="nav-item me-4 d-none d-lg-block">
+                <span class="text-white fw-medium">
+                  <i class="fa-solid fa-circle-user text-warning me-1"></i> 
+                  {{ Auth::user()->nama_lengkap }} 
+                  <span class="badge bg-secondary ms-1 shadow-sm">{{ ucfirst(Auth::user()->role) }}</span>
+                </span>
               </li>
-              @else
+
+              <li class="nav-item">
+                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                  @csrf
+                  <button type="submit" class="btn btn-danger btn-sm fw-bold px-3 py-2 transition" style="border-radius: 50px; box-shadow: 0 4px 6px -1px rgba(220, 53, 69, 0.4);">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                  </button>
+                </form>
+              </li>
+            @else
               <li class="nav-item">
                 <a href="{{ route('login') }}" class="btn-parkir-action shadow-sm"><i class="fa-solid fa-right-to-bracket me-1"></i> Login</a>
               </li>

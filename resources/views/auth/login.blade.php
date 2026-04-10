@@ -9,7 +9,7 @@
 
             <div class="card-header text-center p-4 border-0" style="background-color: var(--parkir-navy)">
                 <i class="fa-solid fa-square-parking fa-4x mb-2" style="color: var(--parkir-orange)"></i>
-                <h4 class="text-white fw-bold mb-0" style="letter-spacing: 2px">POS JAGA</h4>
+                <h4 class="text-white fw-bold mb-0" style="letter-spacing: 2px">STELLA PARKING</h4>
                 <small class="text-light opacity-75">Silahkan login untuk memulai shift</small>
             </div>
 
