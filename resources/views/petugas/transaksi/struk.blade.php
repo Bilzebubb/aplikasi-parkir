@@ -54,9 +54,9 @@
 <body>
     <div class="struk-kertas">
         <div class="text-center border-bottom">
-            <h2 style="margin-bottom: 5px; letter-spacing: 1px;">PARKIR STELLA</h2>
-            <p style="font-size: 12px;">Struk Pembayaran Resmi</p>
-            <p style="font-size: 11px; margin-top: 3px;">ID: TRX-{{ $transaksi->id }}</p>
+            <h2 style="margin-bottom: 2px; letter-spacing: 1px;">STELLA COMPANY</h2>
+            <p style="font-size: 11px;">Jl. Menuju Surga, Nagri Tengah, Purwakarta</p>
+            <p style="font-size: 11px; margin-top: 5px; border-top: 1px solid #000; padding-top: 3px;">ID: TRX-{{ $transaksi->id }}</p>
         </div>
 
         <div class="border-bottom">

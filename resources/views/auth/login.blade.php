@@ -8,9 +8,9 @@
         <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
 
             <div class="card-header text-center p-4 border-0" style="background-color: var(--parkir-navy)">
-                <i class="fa-solid fa-square-parking fa-4x mb-2" style="color: var(--parkir-orange)"></i>
-                <h4 class="text-white fw-bold mb-0" style="letter-spacing: 2px">STELLA PARKING</h4>
-                <small class="text-light opacity-75">Silahkan login untuk memulai shift</small>
+                <i class="fa-solid fa-brain fa-4x mb-2" style="color: #adb5bd"></i>
+                <h4 class="text-white fw-bold mb-0" style="letter-spacing: 2px">STELLA COMPANY</h4>
+                <small class="text-light opacity-75">Silahkan login untuk mengakses sistem</small>
             </div>
 
             <div class="card-body p-4 p-md-5 bg-white">

@@ -17,7 +17,7 @@
                     <option value="">-- Pilih Jenis Kendaraan --</option>
                     <option value="motor">Motor</option>
                     <option value="mobil">Mobil</option>
-                    <option value="lainnya">Lainnya</option>
+                    <option value="lainnya">Lainnya(Truk/Bus)</option>
                 </select>
             </div>
 

@@ -119,7 +119,7 @@
                     <i class="fa-solid fa-car me-1"></i> Kendaraan
                 </a>
             </li>
-            <li class="nav-item ms-lg-3"> <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'text-warning fw-bold' : '' }}">
+            <li class="nav-item"> <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'text-warning fw-bold' : '' }}">
                     <i class="fa-solid fa-list-check me-1"></i> Log Aktivitas
                 </a>
             </li>

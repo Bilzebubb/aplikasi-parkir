@@ -40,6 +40,7 @@
                     <tr>
                         <th>No</th>
                         <th>Plat Nomor</th>
+                        <th>Jenis Kendaraan</th>
                         <th>Waktu Masuk</th>
                         <th>Waktu Keluar</th>
                         <th>Durasi</th>
@@ -52,6 +53,7 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td class="fw-bold">{{ $trx->kendaraan->plat_nomor }}</td>
+                        <td class="text-capitalize">{{ $trx->tarif->jenis_kendaraan }}</td>
                         <td>{{ \Carbon\Carbon::parse($trx->waktu_masuk)->format('d/m/Y H:i') }}</td>
                         <td>{{ \Carbon\Carbon::parse($trx->waktu_keluar)->format('d/m/Y H:i') }}</td>
                         <td>{{ $trx->durasi_jam }} Jam</td>

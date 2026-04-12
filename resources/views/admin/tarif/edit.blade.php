@@ -16,7 +16,7 @@
                 <select name="jenis_kendaraan" id="jenis_kendaraan" class="form-select" required>
                     <option value="motor" {{ $tarif->jenis_kendaraan == 'motor' ? 'selected' : '' }}>Motor</option>
                     <option value="mobil" {{ $tarif->jenis_kendaraan == 'mobil' ? 'selected' : '' }}>Mobil</option>
-                    <option value="lainnya" {{ $tarif->jenis_kendaraan == 'lainnya' ? 'selected' : '' }}>Lainnya</option>
+                    <option value="lainnya" {{ $tarif->jenis_kendaraan == 'lainnya' ? 'selected' : '' }}>Lainnya(Truk/Bus)</option>
                 </select>
             </div>
 
