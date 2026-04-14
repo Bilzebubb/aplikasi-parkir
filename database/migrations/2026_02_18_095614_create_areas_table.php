@@ -14,8 +14,15 @@ return new class extends Migration
         Schema::create('areas', function (Blueprint $table) {
             $table->id();
             $table->string('nama_area');
+
             $table->integer('kapasitas');
             $table->integer('terisi')->default(0);
+
+            $table->integer('kapasitas_motor')->default(0);
+            $table->integer('kapasitas_mobil')->default(0);
+            $table->integer('terisi_motor')->default(0);
+            $table->integer('terisi_mobil')->default(0);
+
             $table->timestamps();
         });
     }

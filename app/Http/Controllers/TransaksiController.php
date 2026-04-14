@@ -54,12 +54,28 @@ class TransaksiController extends Controller
             return back()->withErrors(['plat_nomor' => 'Gagal! Kendaraan dengan plat ' . strtoupper($request->plat_nomor) . ' saat ini MASIH BERADA di dalam area parkir.'])->withInput();
         }
 
-        $area = Area::findOrFail($request->area_id);
-        if ($area->terisi >= $area->kapasitas) {
-            return back()->withErrors(['area_id' => 'Gagal! Area parkir ' . $area->nama_area . ' sudah penuh.'])->withInput();
-        }
-
         $tarif = Tarif::findOrFail($request->tarif_id);
+        $area = Area::findOrFail($request->area_id);
+
+        if ($tarif->jenis_kendaraan == 'motor') {
+            if ($area->terisi_motor >= $area->kapasitas_motor) {
+                return back()->with('error', 'Gagal! Kapasitas Motor di area ini sudah penuh.');
+            }
+            $area->increment('terisi_motor', 1);
+            $area->increment('terisi', 1);
+        } elseif ($tarif->jenis_kendaraan == 'mobil') {
+            if ($area->terisi_mobil >= $area->kapasitas_mobil) {
+                return back()->with('error', 'Gagal! Kapasitas Mobil di area ini sudah penuh.');
+            }
+            $area->increment('terisi_mobil', 1);
+            $area->increment('terisi', 1);
+        } elseif ($tarif->jenis_kendaraan == 'lainnya') {
+            if (($area->terisi_mobil + 2) > $area->kapasitas_mobil) {
+                return back()->with('error', 'Gagal! Sisa Kapasitas Mobil tidak cukup. Kendaraan besar butuh 2 slot mobil kosong.');
+            }
+            $area->increment('terisi_mobil', 2);
+            $area->increment('terisi', 2);
+        }
 
         $kendaraan = Kendaraan::updateOrCreate(
             ['plat_nomor' => strtoupper($request->plat_nomor)],
@@ -80,8 +96,6 @@ class TransaksiController extends Controller
             'status' => 'masuk',
         ]);
 
-        $area->increment('terisi');
-
         LogAktivitas::create([
             'user_id' => Auth::id(),
             'aktivitas' => 'Mencatat Kendaraan masuk: ' . $kendaraan->plat_nomor,
@@ -93,6 +107,19 @@ class TransaksiController extends Controller
     public function keluar(Request $request, $id)
     {
         $transaksi = Transaksi::findOrFail($id);
+        $area = Area::findOrFail($transaksi->area_id);
+        $jenis_kendaraan = $transaksi->tarif->jenis_kendaraan;
+
+        if ($jenis_kendaraan == 'motor') {
+            $area->decrement('terisi_motor', 1);
+            $area->decrement('terisi', 1);
+        } elseif ($jenis_kendaraan == 'mobil') {
+            $area->decrement('terisi_mobil', 1);
+            $area->decrement('terisi', 1);
+        } elseif ($jenis_kendaraan == 'lainnya') {
+            $area->decrement('terisi_mobil', 2);
+            $area->decrement('terisi', 2);
+        }
 
         $waktu_keluar = now();
 
@@ -113,8 +140,6 @@ class TransaksiController extends Controller
             'biaya_total' => $biaya_total,
             'status' => 'keluar',
         ]);
-
-        $transaksi->area->decrement('terisi');
 
         LogAktivitas::create([
             'user_id' => Auth::id(),

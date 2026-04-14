@@ -14,23 +14,41 @@
                 <thead class="table-light">
                     <tr>
                         <th>No</th>
-                        <th>Nama Area</th>
-                        <th>Kapasitas</th>
-                        <th>Terisi</th>
-                        <th>Sisa</th>
+                        <th>Nama Area / Lantai</th>
+                        <th>Motor / Mobil</th>
+                        <th>Kapasitas Maks</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($areas as $index => $area)
                     <tr>
-                        <td>{{ $index + 1 }}</td>
+                        <td class="fw-bold text-secondary">{{ $loop->iteration }}</td>
                         <td>{{ $area->nama_area }}</td>
-                        <td>{{ $area->kapasitas }} Kendaraan</td>
-                        <td>{{ $area->terisi }}</td>
                         <td>
-                            <span class="badge bg-{{ ($area->kapasitas - $area->terisi) > 0 ? 'success' : 'danger' }}">
-                                {{ $area->kapasitas - $area->terisi }} Kosong
+                            <div class="d-flex justify-content-center gap-2">
+                                <div class="border rounded px-2 py-1 bg-light d-flex justify-content-between align-items-center" style="width: 120px;">
+                                    <span style="font-size: 0.8rem;" class="fw-bold text-secondary">
+                                        <i class="fa-solid fa-motorcycle me-1"></i> Motor
+                                    </span>
+                                    <span class="badge {{ $area->terisi_motor >= $area->kapasitas_motor ? 'bg-danger' : 'bg-success' }}">
+                                        {{ $area->terisi_motor }} / {{ $area->kapasitas_motor }}
+                                    </span>
+                                </div>
+                                
+                                <div class="border rounded px-2 py-1 bg-light d-flex justify-content-between align-items-center" style="width: 120px;">
+                                    <span style="font-size: 0.8rem;" class="fw-bold text-secondary">
+                                        <i class="fa-solid fa-car me-1"></i> Mobil
+                                    </span>
+                                    <span class="badge {{ $area->terisi_mobil >= $area->kapasitas_mobil ? 'bg-danger' : 'bg-primary' }}">
+                                        {{ $area->terisi_mobil }} / {{ $area->kapasitas_mobil }}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary shadow-sm" style="font-size: 0.85rem;" title="Total Kapasitas dari Soal">
+                                {{ $area->terisi }} / {{ $area->kapasitas }}
                             </span>
                         </td>
                         <td>
@@ -45,7 +63,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center">Belum ada data area parkir.</td>
+                        <td colspan="5" class="text-center">Belum ada data area parkir.</td>
                     </tr>
                     @endforelse
                 </tbody>

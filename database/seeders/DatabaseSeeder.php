@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'nama_lengkap' => 'Febriel Mezia Dinaldi',
+            'nama_lengkap' => 'Stella Febrian N',
             'username' => 'owner',
             'password' => Hash::make('owner123'),
             'role' => 'owner',
@@ -45,7 +45,6 @@ class DatabaseSeeder extends Seeder
         Tarif::create(['jenis_kendaraan' => 'motor', 'tarif_per_jam' => 2000]);
         Tarif::create(['jenis_kendaraan' => 'mobil', 'tarif_per_jam' => 5000]);
 
-        Area::create(['nama_area' => 'Lantai 1', 'kapasitas' => 50, 'terisi' => 0]);
-        Area::create(['nama_area' => 'Lantai 2', 'kapasitas' => 50, 'terisi' => 0]);
+        Area::create(['nama_area' => 'Lantai 1', 'kapasitas' => 50, 'terisi' => 0, 'kapasitas_motor' => 30, 'kapasitas_mobil' => 20, 'terisi_motor' => 0, 'terisi_mobil' => 0]);
     }
 }

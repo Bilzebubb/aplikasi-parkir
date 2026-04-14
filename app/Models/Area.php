@@ -11,5 +11,5 @@ class Area extends Model
 
     protected $table = 'areas';
 
-    protected $fillable = ['nama_area', 'kapasitas', 'terisi'];
+    protected $fillable = ['nama_area', 'kapasitas', 'terisi', 'kapasitas_motor', 'kapasitas_mobil', 'terisi_motor', 'terisi_mobil'];
 }

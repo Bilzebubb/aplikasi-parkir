@@ -100,26 +100,26 @@
             @auth
             @if (Auth::user()->role == 'admin')
             <li class="nav-item">
-                <a href="{{ route('area.index') }}" class="nav-link {{ request()->routeIs('area.*') ? 'text-warning fw-bold' : '' }}">
+                <a href="{{ route('area.index') }}" class="nav-link {{ request()->routeIs('area.*') ? 'fw-bold' : '' }}" style="{{ request()->routeIs('area.*') ? 'color: var(--parkir-orange);' : '' }}">
                     <i class="fa-solid fa-map-location-dot me-1"></i> Area
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('tarif.index') }}" class="nav-link {{ request()->routeIs('tarif.*') ? 'text-warning fw-bold' : '' }}">
+                <a href="{{ route('tarif.index') }}" class="nav-link {{ request()->routeIs('tarif.*') ? 'fw-bold' : '' }}" style="{{ request()->routeIs('tarif.*') ? 'color: var(--parkir-orange);' : '' }}">
                     <i class="fa-solid fa-tag me-1"></i> Tarif
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('user.index') }}" class="nav-link {{ request()->routeIs('user.*') ? 'text-warning fw-bold' : '' }}">
+                <a href="{{ route('user.index') }}" class="nav-link {{ request()->routeIs('user.*') ? 'fw-bold' : '' }}" style="{{ request()->routeIs('user.*') ? 'color: var(--parkir-orange);' : '' }}">
                     <i class="fa-solid fa-users me-1"></i> User
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('admin.kendaraan.index') }}" class="nav-link {{ request()->routeIs('admin.kendaraan.*') ? 'text-warning fw-bold' : '' }}">
+                <a href="{{ route('admin.kendaraan.index') }}" class="nav-link {{ request()->routeIs('admin.kendaraan.*') ? 'fw-bold' : '' }}" style="{{ request()->routeIs('admin.kendaraan.*') ? 'color: var(--parkir-orange);' : '' }}">
                     <i class="fa-solid fa-car me-1"></i> Kendaraan
                 </a>
             </li>
-            <li class="nav-item"> <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'text-warning fw-bold' : '' }}">
+            <li class="nav-item"> <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'fw-bold' : '' }}" style="{{ request()->routeIs('admin.log.*') ? 'color: var(--parkir-orange);' : '' }}">
                     <i class="fa-solid fa-list-check me-1"></i> Log Aktivitas
                 </a>
             </li>
